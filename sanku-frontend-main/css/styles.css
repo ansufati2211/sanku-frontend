@@ -1,0 +1,311 @@
+/* ===================================================================
+   Archivo: styles.css
+   Propósito: Estilos personalizados que complementan y sobreescriben
+              Bootstrap 5 para la aplicación SANKU.
+   =================================================================== */
+
+/* Importación de la fuente 'Inter' */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* ===================================================================
+   1. CONFIGURACIÓN RAÍZ (Variables y Resets)
+   =================================================================== */
+
+:root {
+    /* Paleta de colores personalizada de SANKU */
+    --color-primary: #2c5282;
+    --color-primary-dark: #1a365d;
+    --color-accent: #276749;
+    --color-text-dark: #2d3748;
+    --color-text-medium: #4a5568;
+    --color-text-light: #718096;
+    --color-bg-light: #f7fafc;
+    --color-bg-white: #ffffff;
+    --color-border: #e2e8f0;
+    --color-success: #276749;
+    --color-warning: #b7791f;
+    --color-danger: #9b2c2c;
+    
+    /* * Sobrescritura de variables de Bootstrap.
+     * Esto asegura que los componentes nativos de Bootstrap
+     * (botones, alertas, etc.) usen la paleta de SANKU.
+    */
+    --bs-primary: var(--color-primary);
+    --bs-primary-rgb: 44, 82, 130;
+    --bs-primary-dark: var(--color-primary-dark);
+    --bs-body-font-family: 'Inter', sans-serif;
+    --bs-body-color: var(--color-text-medium);
+    --bs-body-bg: var(--color-bg-light);
+    --bs-border-color: var(--color-border);
+    --bs-light-bg: var(--color-bg-light);
+    --bs-light-rgb: 247, 250, 252;
+    --bs-focus-ring-color: rgba(var(--bs-primary-rgb), 0.25);
+}
+
+/* * Reseteo de Box-Sizing.
+ * Hace que el manejo de padding y borders sea más intuitivo.
+*/
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* =================================================================== */
+/* 2. ESTILOS GLOBALES Y SOBRESCRITURAS DE BOOTSTRAP
+   =================================================================== */
+
+body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Previene el desbordamiento horizontal accidental */
+    overflow-x: hidden;
+}
+
+/* Ajustes de Botones de Bootstrap */
+.btn-primary {
+    --bs-btn-hover-bg: var(--color-primary-dark);
+    --bs-btn-border-color: var(--color-primary);
+    --bs-btn-hover-border-color: var(--color-primary-dark);
+    --bs-btn-focus-shadow-rgb: var(--bs-primary-rgb);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--color-text-medium);
+    --bs-btn-hover-bg: var(--color-bg-light);
+    --bs-btn-hover-border-color: #a0aec0;
+}
+
+/* Clase de utilidad para el gradiente del Login */
+.bg-gradient-primary-to-secondary {
+    background: var(--color-accent); /* Fallback para navegadores antiguos */
+    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);
+}
+
+/* Clase de utilidad para espaciado de letras */
+.tracking-wider {
+    letter-spacing: .05em;
+}
+
+/* =================================================================== */
+/* 3. LAYOUT PRINCIPAL (Sidebar, Header)
+   =================================================================== */
+
+#sidebar {
+    width: 256px; /* Equivalente a w-64 de Tailwind */
+    height: 100vh;
+    /* Se mantiene fijo en la vista mientras se hace scroll en el contenido */
+    position: sticky;
+    top: 0;
+    z-index: 1020; /* Superior a la mayoría del contenido, inferior a los modales */
+}
+
+#mainAppContainer {
+    height: 100vh;
+    width: 100vw;
+}
+
+#header {
+    height: 80px; /* Equivalente a h-20 de Tailwind */
+    z-index: 1000;
+    /* Asegura que no se contraiga */
+    flex-shrink: 0;
+}
+
+#mainContent {
+    background-color: var(--bs-body-bg);
+}
+
+/* --- Barra de Navegación Lateral (Sidebar) --- */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.5rem;
+    font-weight: 500;
+    color: var(--color-text-medium);
+    text-decoration: none;
+    border-right: 4px solid transparent;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.nav-item:hover {
+    background-color: var(--color-bg-light);
+    color: var(--color-text-dark);
+}
+.nav-item.active {
+    color: var(--color-primary);
+    background-color: #ebf8ff;
+    border-right-color: var(--color-primary);
+    font-weight: 600;
+}
+.nav-item ion-icon {
+    font-size: 1.5rem; /* Equivalente a h-6 w-6 */
+    flex-shrink: 0;
+    line-height: 1; /* Centrado vertical perfecto */
+}
+.logout-button {
+    color: var(--color-danger);
+}
+.logout-button:hover {
+    background-color: #fed7d7;
+    color: #742a2a;
+}
+
+/* =================================================================== */
+/* 4. COMPONENTES (Modales, Formularios, Tablas)
+   =================================================================== */
+
+/* --- Formularios y Modales --- */
+.modal-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-medium);
+    margin-bottom: 0.5rem;
+}
+
+.modal-input.form-control {
+    padding: 0.625rem 0.75rem;
+    border-color: #cbd5e0;
+    box-shadow: inset 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+/* * :focus-visible es una pseudo-clase de accesibilidad.
+ * Muestra el anillo de foco solo al navegar con teclado,
+ * no al hacer clic con el ratón, mejorando la estética.
+*/
+.modal-input.form-control:focus,
+.modal-input.form-control:focus-visible {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--bs-focus-ring-color);
+}
+
+/* --- Contenedor de Tablas --- */
+.table-container {
+    background-color: var(--color-bg-white);
+    border-radius: 0.75rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05), 0 1px 2px -1px rgba(0, 0, 0, 0.05);
+    overflow: hidden;
+}
+
+/* Añade un sutil hover a las filas de la tabla para mejor feedback */
+.table-hover > tbody > tr:hover {
+    --bs-table-hover-bg: var(--color-bg-light);
+}
+
+/* --- Clases de Celdas Personalizadas --- */
+.table-cell-primary-text {
+    font-weight: 500;
+    color: var(--color-text-dark);
+}
+.table-cell-secondary-text {
+    color: var(--color-text-light);
+}
+
+/* --- Badges de Estado Personalizados --- */
+.table-cell-badge { 
+    padding: 0.25rem 0.75rem; 
+    display: inline-flex; 
+    align-items: center;
+    font-size: 0.75rem; 
+    font-weight: 600; 
+    border-radius: 9999px;
+    line-height: 1.5;
+}
+.badge-pink { background-color: #fed7e2; color: #97266d; }
+.badge-blue { background-color: #ebf8ff; color: #2c5282; }
+.badge-green { background-color: #e6fffa; color: #276749; }
+.badge-yellow { background-color: #fefcbf; color: #975a16; }
+.badge-red { background-color: #fed7d7; color: #9b2c2c; }
+.badge-gray { background-color: var(--color-bg-light); color: var(--color-text-medium); }
+
+/* --- Botones de Acción en Tabla --- */
+.table-cell-action {
+    display: flex;
+    gap: 0.5rem;
+}
+.table-cell-action button { 
+    background: none; 
+    border: none; 
+    padding: 0.25rem; 
+    cursor: pointer; 
+    color: var(--color-text-light); 
+    border-radius: 9999px; 
+    line-height: 1; /* Asegura centrado del icono */
+    /* Transición suave para feedback */
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.table-cell-action button:hover {
+    background-color: #e2e8f0;
+    color: var(--color-text-dark);
+}
+.table-cell-action button.delete:hover {
+    background-color: #fed7d7;
+    color: #742a2a;
+}
+.table-cell-action button.disabled {
+    color: #cbd5e0;
+    cursor: not-allowed;
+}
+.table-cell-action button.disabled:hover {
+    background-color: transparent;
+}
+.table-cell-action ion-icon {
+    font-size: 1.25rem;
+    vertical-align: middle;
+}
+
+/* =================================================================== */
+/* 5. COMPONENTES DE PÁGINA (Dashboard, Pagos)
+   =================================================================== */
+
+/* --- Tarjetas del Dashboard --- */
+.dashboard-card {
+    background-color: var(--color-bg-white);
+    padding: 1.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--color-border);
+    box-shadow: 0 1px 2px 0 rgba(0,0,0,0.05);
+    /* Transición para el hover */
+    transition: box-shadow 0.2s ease-in-out, transform 0.2s ease-in-out;
+    height: 100%; /* Asegura que tarjetas en la misma fila tengan misma altura */
+}
+.dashboard-card:hover {
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+.dashboard-card-title {
+    color: var(--color-text-light);
+    font-weight: 500;
+    font-size: 0.875rem;
+}
+.dashboard-card-value {
+    font-size: 1.875rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    margin-top: 0.5rem;
+    line-height: 1.2;
+}
+/* Clases de utilidad para valores */
+.value-green { color: var(--color-success); }
+.value-yellow { color: var(--color-warning); }
+.value-red { color: var(--color-danger); }
+
+/* --- Tarjetas de Pago (Módulo Pagos) --- */
+.payment-card-blue { background-color: #ebf8ff; border: 1px solid #bee3f8; }
+.payment-card-yellow { background-color: #fefcbf; border: 1px solid #faf089; }
+.payment-card-red { background-color: #fed7d7; border: 1px solid #feb2b2; }
+
+.payment-card-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--color-text-medium);
+    margin-bottom: 0.25rem;
+}
+.payment-card-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-text-dark);
+}
